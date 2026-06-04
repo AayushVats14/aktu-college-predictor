@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AKTU College Predictor & Choice Planner</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 2rem;
+        background: #f9f9f9;
+        color: #333;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .card {
+        background: white;
+        padding: 1.5rem;
+        margin-bottom: 1 rem;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+      }
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: bold;
+      }
+      input,
+      select,
+      button {
+        padding: 0.5rem;
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 0.5rem;
+      }
+      button {
+        cursor: pointer;
+        background: #0070f3;
+        color: white;
+        border: none;
+        border-radius: 4px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 2rem;
+        align-items: start;
+      }
+      .sticky-panel {
+        position: sticky;
+        top: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: bold;
+      }
+      .high {
+        background: #e6f4ea;
+        color: #137333;
+      }
+      .medium {
+        background: #fef7e0;
+        color: #b06000;
+      }
+      .low {
+        background: #fce8e6;
+        color: #c5221f;
+      }
+      .choice-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem;
+        border-bottom: 1px solid #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>AKTU B.Tech College Predictor (2024 Data MVP)</h1>
+
+      <div class="card">
+        <h2>Enter Your Details</h2>
+        <div class="form-group">
+          <label for="rank">JEE Main CRL Rank: </label>
+          <input
+            type="number"
+            id="rank"
+            placeholder="e.g. 75000"
+            value="75000"
+          />
+        </div>
+        <div class="form-group">
+          <label for="category">Counselling Category: </label>
+          <select id="category">
+            <option value="OPEN">OPEN (general)</option>
+            <option value="EWS(OPEN)">Gen-EWS</option>
+            <option value="OPEN(TF)">Fee Waiver</option>
+            <option value="BC">BC (OBC)</option>
+            <option value="SC">SC</option>
+            <option value="ST">ST</option>
+          </select>
+        </div>
+        <button id="predictBtn">Predict My Colleges</button>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Predicted Options</h2>
+          <div id="resultsContainer">
+            Results will appear here after clicking predict...
+          </div>
+        </div>
+
+        <div class="card sticky-panel">
+          <h2>Your Saved Choice Filling List</h2>
+          <div id="choiceListContainer">
+            No choices added yet. Click "Add to List" on your predicted
+            colleges.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
