@@ -1,6 +1,7 @@
 document.getElementById("predictBtn").addEventListener("click", async () => {
   const rank = document.getElementById("rank").value;
   const category = document.getElementById("category").value;
+  const year = document.getElementById("year").value;
   const resultsContainer = document.getElementById("resultsContainer");
 
   if (!rank) {
@@ -16,7 +17,7 @@ document.getElementById("predictBtn").addEventListener("click", async () => {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ rank, category }),
+      body: JSON.stringify({ rank, category, year }),
     });
 
     const data = await response.json();

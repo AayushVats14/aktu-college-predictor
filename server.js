@@ -8,16 +8,16 @@ app.use(express.json());
 app.use(express.static("public"));
 
 const cutoffData = JSON.parse(
-  fs.readFileSync("./aktu_cutoffs_2024.json", "utf-8"),
+  fs.readFileSync("./aktu_cutoffs_master.json", "utf8"),
 );
 
 app.post("/api/predict", (req, res) => {
-  const { rank, category } = req.body;
+  const { rank, category, year } = req.body;
 
-  if (!rank || !category) {
+  if (!rank || !category || !year) {
     return res
       .status(400)
-      .json({ error: "Please provide both a rank and a category." });
+      .json({ error: "Please provide both a rank, year and a category." });
   }
 
   const userRank = parseInt(rank, 10);
@@ -28,7 +28,7 @@ app.post("/api/predict", (req, res) => {
 
   cutoffData.forEach((college) => {
     college.programs.forEach((program) => {
-      const closingRank = program.categoryCutoffs[userCategory]?.closing;
+      const closingRank = program.categoryCutoffs[userCategory]?.[year];
 
       // Add a 15,000 rank buffer to allow for "Low Chance" colleges
       if (closingRank && userRank <= closingRank + 15000) {
